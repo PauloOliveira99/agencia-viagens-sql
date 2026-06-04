@@ -1,0 +1,103 @@
+erDiagram
+    CLIENTE ||--o{ VENDA : realiza
+    VENDEDOR ||--o{ VENDA : atende
+    PACOTE ||--o{ VENDA : vendido_em
+    PACOTE ||--o{ PACOTE_SERVICO : composto_por
+    SERVICO ||--o{ PACOTE_SERVICO : compoe
+    FORNECEDOR ||--o{ SERVICO : fornece
+    VENDA ||--o{ RECEBIMENTO : gera
+    VENDA ||--o{ PAGAMENTO_FORNECEDOR : gera
+    FORNECEDOR ||--o{ PAGAMENTO_FORNECEDOR : recebe
+    VENDA ||--|| COMISSAO : gera
+    VENDEDOR ||--o{ COMISSAO : recebe
+
+    CLIENTE {
+        INT id_cliente PK
+        VARCHAR nome
+        VARCHAR cpf UK
+        VARCHAR telefone
+        VARCHAR email UK
+        DATE data_cadastro
+    }
+
+    VENDEDOR {
+        INT matricula PK
+        VARCHAR nome
+        VARCHAR cpf UK
+        VARCHAR telefone
+        VARCHAR email UK
+        DATE data_admissao
+    }
+
+    FORNECEDOR {
+        INT id_fornecedor PK
+        VARCHAR nome_fantasia
+        VARCHAR razao_social
+        VARCHAR cnpj UK
+        VARCHAR telefone
+        VARCHAR email UK
+    }
+
+    SERVICO {
+        INT id_servico PK
+        INT id_fornecedor FK
+        VARCHAR nome_servico
+        VARCHAR tipo_servico
+        VARCHAR descricao
+        DECIMAL custo_base
+    }
+
+    PACOTE {
+        INT id_pacote PK
+        VARCHAR nome_pacote
+        VARCHAR descricao
+        DATE data_inicio
+        DATE data_fim
+        DECIMAL preco_venda
+        VARCHAR status
+    }
+
+    PACOTE_SERVICO {
+        INT id_pacote PK,FK
+        INT id_servico PK,FK
+        INT quantidade
+        DECIMAL custo_negociado
+    }
+
+    VENDA {
+        INT id_venda PK
+        INT id_cliente FK
+        INT matricula_vendedor FK
+        INT id_pacote FK
+        DATE data_venda
+        DECIMAL valor_total
+        VARCHAR status
+    }
+
+    RECEBIMENTO {
+        INT id_recebimento PK
+        INT id_venda FK
+        DATE data_recebimento
+        VARCHAR forma_pagamento
+        DECIMAL valor_recebido
+        VARCHAR status
+    }
+
+    PAGAMENTO_FORNECEDOR {
+        INT id_pagamento_fornecedor PK
+        INT id_venda FK
+        INT id_fornecedor FK
+        DATE data_pagamento
+        DECIMAL valor_custo
+        VARCHAR status
+    }
+
+    COMISSAO {
+        INT id_comissao PK
+        INT id_venda FK,UK
+        INT matricula_vendedor FK
+        DECIMAL percentual
+        DECIMAL valor_comissao
+        DATE data_lancamento
+        VARCHAR status
+    }
